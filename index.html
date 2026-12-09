@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPR-XR — Seated Reach Lab (v0.2.0-beta) | Промо та дослідницька платформа</title>
+  <meta name="description" content="IPR-XR (Idiographic Process-Based Rehabilitation XR) — відкрита архітектура ідіографічного тестування фізичної реабілітації для Meta Quest 3 із живим WebGL2-симулятором." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="provenance-strip" role="region" aria-label="Статус дослідницького прототипу">
+    <div class="container provenance-inner">
+      <span class="provenance-note" data-i18n="prov.banner">БЕТА-ВЕРСІЯ v0.2.0-beta · Лише синтетичні дані · Не є сертифікованим медичним виробом</span>
+      <span class="provenance-meta" data-i18n="prov.meta">Quest 3 Offline APK (T10: 0 INTERNET) · WebGL2 ПК-симуляція · Hardware T01/T08: NOT RUN</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" id="brand-home-link">
+        <span class="brand-mark">IPR-XR</span>
+        <span class="brand-version">v0.2.0-beta</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Головна навігація">
+        <a href="#methodology" id="nav-method-link" data-i18n="nav.method">Чому ідіографія</a>
+        <a href="#tour" id="nav-tour-link" data-i18n="nav.tour">Тур інтерфейсом</a>
+        <a href="#live-lab" id="nav-lab-link" data-i18n="nav.lab">Живий 3D-симулятор</a>
+        <a href="#evidence" id="nav-evidence-link" data-i18n="nav.evidence">Кейси та дані</a>
+        <a href="#safety-hardware" id="nav-safety-link" data-i18n="nav.safety">Безпека та Quest 3</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="nav-lang-toggle" aria-label="Switch language">EN | UA</button>
+        <a href="#live-lab" class="btn btn-primary" id="header-try-btn" data-i18n="nav.try">Запустити 3D</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n="nav.menu">Меню</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#methodology" class="mobile-nav-link" data-i18n="nav.method">Чому ідіографія</a>
+      <a href="#tour" class="mobile-nav-link" data-i18n="nav.tour">Тур інтерфейсом</a>
+      <a href="#live-lab" class="mobile-nav-link" data-i18n="nav.lab">Живий 3D-симулятор</a>
+      <a href="#evidence" class="mobile-nav-link" data-i18n="nav.evidence">Кейси та дані</a>
+      <a href="#safety-hardware" class="mobile-nav-link" data-i18n="nav.safety">Безпека та Quest 3</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="section hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="hero.eyebrow">Idiographic Process-Based Rehabilitation XR · Godot 4.6.3 + OpenXR</p>
+            <h1 data-i18n="hero.title">Контрольована XR-лабораторія для персональної перевірки гіпотез у фізичній реабілітації</h1>
+            <p class="lead" data-i18n="hero.lead">
+              IPR-XR переносить фокус із перебору випадкових VR-ігор на відтворювані within-person порівняння (Умова A vs B) за незмінної геометрії завдання, з журналом гіпотез, поза-VR оцінками EMA, пріоритетом безпеки та відкритим контрактом даних.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#live-lab" class="btn btn-primary" id="hero-launch-lab-btn" data-i18n="hero.cta_live">Відкрити інтерактивний 3D-симулятор</a>
+              <a href="#tour" class="btn btn-secondary" id="hero-tour-btn" data-i18n="hero.cta_tour">Оглянути 9 екранів</a>
+            </div>
+            <p class="hero-caveat" data-i18n="hero.caveat">
+              Проєкт ізольований від комерційних платформ і не декларує клінічну ефективність без окремого погодження з лікарями ФРМ, біостатистиком та етичним комітетом.
+            </p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-toolbar">
+              <div class="stage-tabs" role="tablist" aria-label="Режим прев’ю на головному екрані">
+                <button type="button" class="stage-tab-btn" id="hero-preview-tab-b" role="tab" aria-selected="true" data-i18n="hero.tab_b">Умова B (+ProgressRing)</button>
+                <button type="button" class="stage-tab-btn" id="hero-preview-tab-setup" role="tab" aria-selected="false" data-i18n="hero.tab_setup">Калібрування сидячи</button>
+                <button type="button" class="stage-tab-btn" id="hero-preview-tab-charts" role="tab" aria-selected="false" data-i18n="hero.tab_charts">Графіки A/B і EMA</button>
+              </div>
+              <button type="button" class="stage-zoom-btn" id="hero-zoom-btn" data-i18n="common.zoom">Збільшити</button>
+            </div>
+            <figure class="stage-figure">
+              <div class="stage-image-wrap" id="hero-image-trigger">
+                <img id="hero-preview-img" src="./screenshots/05_condition_b_progress_ring_3d_studio.png" alt="IPR-XR Condition B ProgressRing в 3D-студії" width="1440" height="860" />
+              </div>
+              <figcaption class="stage-caption" id="hero-preview-caption" data-i18n="hero.cap_b">
+                Умова B: те саме сидяче завдання з контролером або hand tracking, але з кільцем візуального наближення (ProgressRing 37%) без зміни геометрії чи швидкості.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="metrics-strip" role="region" aria-label="Ключові технічні параметри">
+          <div class="metric-cell">
+            <div class="metric-val">186 / 186</div>
+            <div class="metric-lbl" data-i18n="kpi.tests">Headless unit-тестів чистого ядра без залежності від XRServer або UI</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">11 + 1 SHA-256</div>
+            <div class="metric-lbl" data-i18n="kpi.contract">Файлів контракту даних JSON/CSV із перевіркою формул і пропусків</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">0 INTERNET</div>
+            <div class="metric-lbl" data-i18n="kpi.offline">Повністю автономний Quest 3 APK (arm64-v8a) без мережевої телеметрії чи PII</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">UA / EN</div>
+            <div class="metric-lbl" data-i18n="kpi.bilingual">Живий двомовний інтерфейс клініциста з експортом PNG і маніфесту</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & Differentiation Section -->
+    <section id="methodology" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="method.eyebrow">Методологічна відмінність</p>
+          <h2 data-i18n="method.title">Одне й те саме рухове завдання — прозоре порівняння всередині однієї людини</h2>
+          <p class="lead" data-i18n="method.lead">
+            Замість евристичного підвищення складності або непрозорих балів IPR-XR фіксує кожну спробу до мікросекунди та дає змогу перевірити конкретну клінічну гіпотезу без перебільшення причинності.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="method.col_axis">Аспект системи</th>
+                <th data-i18n="method.col_typical">Типовий підхід VR-реабілітації</th>
+                <th data-i18n="method.col_ipr">Підхід IPR-XR (Beta v0.2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="method.r1_k">Контрольоване порівняння</td>
+                <td data-i18n="method.r1_typ">Різні міні-ігри або довільні набори вправ</td>
+                <td class="col-ipr" data-i18n="method.r1_ipr">Ідентична геометрія, радіус і ліміт часу (однаковий geometry_hash між Умовою A та B), порядок AB / BA</td>
+              </tr>
+              <tr>
+                <td data-i18n="method.r2_k">Прогресія навантаження</td>
+                <td data-i18n="method.r2_typ">Автоматичне підвищення складності за ігровим рахунком або правилом «80% ROM»</td>
+                <td class="col-ipr" data-i18n="method.r2_ipr">Автопідвищення заборонено на рівні автомата безпеки: будь-які зміни лише за явним підтвердженням фахівця</td>
+              </tr>
+              <tr>
+                <td data-i18n="method.r3_k">Клінічне формулювання</td>
+                <td data-i18n="method.r3_typ">Неявне або обмежене нотаткою після курсу</td>
+                <td class="col-ipr" data-i18n="method.r3_ipr">Append-only журнал гіпотез (F10): механізм-кандидат, прогноз, обов’язкові альтернативні пояснення та посилання на сесії</td>
+              </tr>
+              <tr>
+                <td data-i18n="method.r4_k">Втрата трекінгу і пропуски</td>
+                <td data-i18n="method.r4_typ">Мовчазне обнулення, інтерполяція або ігнорування пропусків</td>
+                <td class="col-ipr" data-i18n="method.r4_ipr">Втрата трекінгу &gt; 500 мс автоматично ставить ПАУЗА; пропуски зберігаються як null + explicit missing_reason</td>
+              </tr>
+              <tr>
+                <td data-i18n="method.r5_k">Статистична чесність</td>
+                <td data-i18n="method.r5_typ">Узагальнений «wellness score» або авто-діагноз</td>
+                <td class="col-ipr" data-i18n="method.r5_ipr">Описова аналітика по одній людині без p-values за замовчуванням; Practice виключено з A/B; негативні кейси зберігаються</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9-Screen Interactive Product Tour -->
+    <section id="tour" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="tour.eyebrow">Повний дослідницький цикл у деталях</p>
+          <h2 data-i18n="tour.title">Від Zero-PII профілю до 11-файлового SHA-256 експорту за 9 кроків</h2>
+          <p class="lead" data-i18n="tour.lead">
+            Усі скриншоти нижче знято безпосередньо з працюючої бета-збірки Godot 4.6.3 у роздільності 1440×860. Натисніть на будь-який кадр для повноекранного перегляду.
+          </p>
+        </div>
+
+        <div class="tour-layout">
+          <div class="tour-list" role="tablist" aria-label="Кроки туру продукту">
+            <button type="button" class="tour-item" id="tour-step-0" role="tab" aria-selected="true"></button>
+            <button type="button" class="tour-item" id="tour-step-1" role="tab" aria-selected="false"></button>
+            <button type="button" class="tour-item" id="tour-step-2" role="tab" aria-selected="false"></button>
+            <button type="button" class="tour-item" id="tour-step-3" role="tab" aria-selected="false"></button>
+            <button type="button" class="tour-item" id="tour-step-4" role="tab" aria-selected="false"></button>
+            <button type="button" class="tour-item" id="tour-step-5" role="tab" aria-selected="false"></button>
+            <button type="button" class="tour-item" id="tour-step-6" role="tab" aria-selected="false"></button>
+            <button type="button" class="tour-item" id="tour-step-7" role="tab" aria-selected="false"></button>
+            <button type="button" class="tour-item" id="tour-step-8" role="tab" aria-selected="false"></button>
+          </div>
+
+          <div class="stage-card">
+            <div class="tour-stage-meta">
+              <span class="tour-req-badges" id="tour-req-badges">F01 · F02 · T03</span>
+              <div class="tour-nav-btns">
+                <button type="button" class="stage-zoom-btn" id="tour-prev-btn" data-i18n="tour.prev">Назад</button>
+                <button type="button" class="stage-zoom-btn" id="tour-next-btn" data-i18n="tour.next">Далі</button>
+                <button type="button" class="stage-zoom-btn" id="tour-zoom-btn" data-i18n="common.zoom">Збільшити</button>
+                <a class="stage-zoom-btn" id="tour-download-link" href="./screenshots/01_setup_3d_seated_calibration_uk.png" download data-i18n="common.download_png">PNG</a>
+              </div>
+            </div>
+            <figure class="stage-figure">
+              <div class="stage-image-wrap" id="tour-image-trigger">
+                <img id="tour-preview-img" src="./screenshots/01_setup_3d_seated_calibration_uk.png" alt="Скриншот кроку IPR-XR" width="1440" height="860" />
+              </div>
+              <figcaption class="stage-caption" id="tour-caption"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive 3D Lab Section -->
+    <section id="live-lab" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="lab.eyebrow">Інтерактивна WebGL2-симуляція ПК</p>
+          <h2 data-i18n="lab.title">Спробуйте справжній рушій IPR-XR прямо зараз у браузері</h2>
+          <p class="lead" data-i18n="lab.lead">
+            Нижче запускається та сама скомпільована сцена Godot 4.6.3 (WebAssembly, pure core без змін). Усі дані в цьому режимі мають мітки source="simulated" і synthetic=true та не замінюють тестування на Meta Quest 3.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-topbar">
+            <span class="lab-status-text" id="lab-status-label" data-i18n="lab.status_idle">
+              РЕЖИМ СИМУЛЯЦІЇ ПК · Натисніть кнопку запуску, щоб завантажити 3D-сцену (~36 МБ WebAssembly)
+            </span>
+            <div class="lab-topbar-actions">
+              <button type="button" class="btn btn-dark-surface" id="mount-webgl-btn" data-i18n="lab.btn_mount">Запустити 3D-симулятор</button>
+              <a href="./lab/index.html" target="_blank" rel="noopener" class="btn btn-ghost" style="color:#edf4f6;border-color:rgba(255,255,255,0.22);" id="open-lab-full-link" data-i18n="lab.btn_fullscreen">Відкрити в окремій вкладці</a>
+            </div>
+          </div>
+
+          <div class="lab-viewport" id="lab-viewport">
+            <div class="lab-placeholder" id="lab-placeholder">
+              <h3 data-i18n="lab.placeholder_title">Інтерактивний 3D-стенд Seated Reach Lab v0.2.0-beta</h3>
+              <p data-i18n="lab.placeholder_desc">
+                Після запуску оберіть вкладку «1. Профіль і Зона», підтвердьте сидяче калібрування, пройдіть короткі оцінки 0–10 та активуйте [A] Авто-рух руки або наведіть мишу на золоту ціль у 3D-вікні праворуч.
+              </p>
+              <button type="button" class="btn btn-primary" id="mount-webgl-center-btn" data-i18n="lab.btn_mount">Запустити 3D-симулятор</button>
+            </div>
+          </div>
+
+          <div class="lab-hotkeys">
+            <div><code>Миша / Колесо</code> — <span data-i18n="lab.key_mouse">рух руки в 3D та глибина Z</span></div>
+            <div><code>[A]</code> — <span data-i18n="lab.key_auto">автоматична траєкторія досягнення</span></div>
+            <div><code>[T]</code> — <span data-i18n="lab.key_loss">втрата трекінгу &gt;0.5 с → ПАУЗА</span></div>
+            <div><code>[R] / [Esc]</code> — <span data-i18n="lab.key_safety">ручне відновлення / екстрений СТОП</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Within-Person Case Explorer & 11-File Data Contract -->
+    <section id="evidence" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="ev.eyebrow">Відтворений бенчмарк на еталонних фікстурах</p>
+          <h2 data-i18n="ev.title">Два синтетичні кейси (AB/BA) та верифікований контракт 11 файлів</h2>
+          <p class="lead" data-i18n="ev.lead">
+            Нижче наведено точні метрики з еталонного набору demo_two_profiles, який генерується headless-скриптом і перевіряється незалежним Python-валідатором.
+          </p>
+        </div>
+
+        <div class="segmented-bar" role="tablist" aria-label="Вибір синтетичного кейсу">
+          <button type="button" class="seg-btn" id="case-btn-p1" role="tab" aria-selected="true" data-i18n="ev.case1_tab">
+            Кейс 1: Права рука · controller (3 сесії BA/AB/BA)
+          </button>
+          <button type="button" class="seg-btn" id="case-btn-p2" role="tab" aria-selected="false" data-i18n="ev.case2_tab">
+            Кейс 2: Ліва рука · hand_dwell (2 сесії AB/BA — inconclusive)
+          </button>
+        </div>
+
+        <div class="case-grid" style="margin-bottom: 42px;">
+          <div class="card">
+            <span class="card-tag" id="case-status-tag">status: supported_provisionally</span>
+            <h3 id="case-title">Профіль 1 (11111111) — Досягнення полиці сидячи</h3>
+            <p id="case-subtitle" style="margin-bottom: 18px;"></p>
+            <div id="case-bars-container"></div>
+          </div>
+
+          <div class="card">
+            <span class="card-tag" data-i18n="ev.hyp_tag">Журнал гіпотези та обмеження висновку</span>
+            <h3 id="case-hyp-title"></h3>
+            <p id="case-hyp-body" style="margin-bottom: 14px;"></p>
+            <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink);" id="case-alternatives"></p>
+            <hr style="border: 0; border-top: 1px solid var(--hairline); margin: 14px 0;" />
+            <p style="font-size: 0.85rem;" id="case-ema-summary"></p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px;" data-i18n="contract.title">Контракт даних v0.2.0 (11 файлів + SHA-256 маніфест)</h3>
+        <div class="segmented-bar" role="tablist" aria-label="Секції контракту даних">
+          <button type="button" class="seg-btn" id="contract-tab-0" role="tab" aria-selected="true">manifest.json</button>
+          <button type="button" class="seg-btn" id="contract-tab-1" role="tab" aria-selected="false">trials.csv &amp; telemetry.jsonl</button>
+          <button type="button" class="seg-btn" id="contract-tab-2" role="tab" aria-selected="false">hypotheses.jsonl</button>
+          <button type="button" class="seg-btn" id="contract-tab-3" role="tab" aria-selected="false">ema.csv &amp; clinician_notes.jsonl</button>
+          <button type="button" class="seg-btn" id="contract-tab-4" role="tab" aria-selected="false">participants.json &amp; safety</button>
+        </div>
+
+        <div class="contract-grid">
+          <div class="card">
+            <span class="card-tag" id="contract-tag">SHA-256 · Schema 0.2.0</span>
+            <h3 id="contract-card-title">Незалежна перевірка цілісності експорту</h3>
+            <p id="contract-card-desc"></p>
+            <ul class="clean-list" id="contract-bullets"></ul>
+          </div>
+          <pre class="code-panel" id="contract-code-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety, Hardware Honesty & Roadmap Section -->
+    <section id="safety-hardware" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="hw.eyebrow">Інженерна та клінічна чесність</p>
+          <h2 data-i18n="hw.title">Що підтверджено програмно, а що потребує фізичного Meta Quest 3</h2>
+          <p class="lead" data-i18n="hw.lead">
+            Межі вимірювання зафіксовано в архітектурі: система не видає орієнтацію голови за погляд і не вигадує клінічний об’єм рухів суглоба.
+          </p>
+        </div>
+
+        <div class="honest-grid">
+          <div class="card">
+            <span class="card-tag status-ok" data-i18n="hw.can_tag">Вимірюється та верифікується у P0/Beta</span>
+            <h3 data-i18n="hw.can_title">Підтверджені локальні вимірювання та інваріанти</h3>
+            <ul class="clean-list">
+              <li data-i18n="hw.can_1">Положення контролера або кисті відносно сидячого origin у метрах (OpenXR LOCAL seated frame).</li>
+              <li data-i18n="hw.can_2">Латентність доторку/утримання (hit_latency_ms з monotonic_us), шлях без інтерполяції розривів &gt; 100 мс і path efficiency.</li>
+              <li data-i18n="hw.can_3">Автомат безпеки: призупинення за втрати трекінгу/фокусу, заборона авто-відновлення та авто-ускладнення.</li>
+              <li data-i18n="hw.can_4">Офлайн APK для Quest 3 (arm64-v8a) із 0 дозволів INTERNET та без жодного PII-ключа.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-tag status-warn" data-i18n="hw.cannot_tag">Не вимірюється на Quest 3 / Статус NOT RUN</span>
+            <h3 data-i18n="hw.cannot_title">Жорсткі апаратні й клінічні застереження</h3>
+            <ul class="clean-list">
+              <li data-i18n="hw.cannot_1">Немає eye tracking (head_direction не використовується як погляд), пульсу, сили хвату, ЕМГ чи кутової біомеханіки суглобів.</li>
+              <li data-i18n="hw.cannot_2">T01 (запуск на фізичному Quest 3), T05 (апаратне зняття шолома), T08 (72+ Гц і термопрофіль) та T09 — статус NOT RUN.</li>
+              <li data-i18n="hw.cannot_3">Одинична A/B сесія не доводить причинності (вплив навчання, втоми, новизни та порядку блоків).</li>
+              <li data-i18n="hw.cannot_4">Критерії залучення пацієнтів, шкали болю та етичний супровід визначає виключно клінічна команда ФТ/ФРМ.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="road.col_gate">Етап (Gate)</th>
+                <th data-i18n="road.col_scope">Зміст робіт</th>
+                <th data-i18n="road.col_status">Поточний статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gate 0–2 · Software Core &amp; APK</td>
+                <td data-i18n="road.g1_desc">Gap Audit, ADR-001, чисте ядро (186 unit-тестів), 12 схем, Python-валідатор, WebGL2 Beta і Quest 3 APK (0 INTERNET)</td>
+                <td><span class="status-chip status-ok" data-i18n="road.g1_st">Виконано (Software + Build)</span></td>
+              </tr>
+              <tr>
+                <td>Beta v0.2 · F13 &amp; F14 Modules</td>
+                <td data-i18n="road.g2_desc">Двомовний інтерфейс UA/EN, поза-VR EMA форма з missingness, векторні A/B + EMA графіки, нотатки ФТ</td>
+                <td><span class="status-chip status-ok" data-i18n="road.g2_st">Реалізовано в бета-білді</span></td>
+              </tr>
+              <tr>
+                <td>Gate 2 Hardware · Quest 3 Smoke</td>
+                <td data-i18n="road.g3_desc">T01, T05 (зняття шолома), T08 (72+ Гц / frame time / нагрів), T09 (юзабіліті на фізичній гарнітурі)</td>
+                <td><span class="status-chip status-warn" data-i18n="road.g3_st">NOT RUN — Потрібен фізичний Quest 3</span></td>
+              </tr>
+              <tr>
+                <td>Gate 3–4 · Clinical &amp; Governance</td>
+                <td data-i18n="road.g4_desc">Валідація шкал ФТ/ФРМ, SOP деідентифікації, біостатистичний SCED-план, етичне погодження перед добровольцями/пацієнтами</td>
+                <td><span class="status-chip status-stop" data-i18n="road.g4_st">Рішення клінічної команди</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-title">IPR-XR — Seated Reach Lab (v0.2.0-beta)</div>
+        <div data-i18n="footer.copy">
+          Чиста реалізація для дослідницького бета-тестування та презентацій. Лише синтетичні дані; не медичний виріб і не клінічна рекомендація.
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#top" data-i18n="footer.top">До початку</a>
+        <a href="#tour" data-i18n="nav.tour">Тур інтерфейсом</a>
+        <a href="#live-lab" data-i18n="nav.lab">Живий 3D-симулятор</a>
+        <a href="./sample_manifest.json" target="_blank" rel="noopener">sample_manifest.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Overlay -->
+  <div class="lightbox" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <strong id="lightbox-title">IPR-XR Screenshot</strong>
+        <div class="tour-nav-btns">
+          <a class="stage-zoom-btn" id="lightbox-download" href="./screenshots/01_setup_3d_seated_calibration_uk.png" download data-i18n="common.download_png">PNG</a>
+          <button type="button" class="stage-zoom-btn" id="lightbox-close" data-i18n="common.close">Закрити [Esc]</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="./screenshots/01_setup_3d_seated_calibration_uk.png" alt="IPR-XR Full View" />
+      </div>
+      <div class="lightbox-cap" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

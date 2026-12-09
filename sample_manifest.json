@@ -1,0 +1,37 @@
+{
+  "build_id": "ipr-xr-beta-0.2.0-3afc92b-web",
+  "created_utc": "2026-12-08T12:00:00Z",
+  "export_id": "exp_demo_two_profiles_beta",
+  "file_checksums": {
+    "blocks.csv": "5bcca44b2a69db9d2922cd730bf7faea2c8b27bd7c288803023ed5b3c4c081fb",
+    "calibrations.jsonl": "1d5ebe36491697b52fbc39d00810ff02b0af419a5548d8211de32168596a07a6",
+    "clinician_notes.jsonl": "25fd75f9a304c309050c26cdb4bf675b60b8985ef5ac9bf0b35c168d9c9fa410",
+    "ema.csv": "0e3c9fcf6f026cb731861c06f02c7570c235d42a1665807acfa9c3523d860e49",
+    "events.jsonl": "5eaaad8a2972bd5c2b1c2d040fd4d2aa34616ee23130f7db0f66eec2e19b8942",
+    "hypotheses.jsonl": "e844f3422ca136715bfccbc57d9b8ae028140522b0a86021b5cab5ccdaf5ea2d",
+    "participants.json": "80c9b9b3c5e66821814befcdd1eeada5455cf7e998f3bb0a6068b2a3fdefbfb5",
+    "ratings.csv": "2bd981ac2c71d39869e42f47f7489723ae9fa227c0ee1824ad919be81a3402e9",
+    "sessions.csv": "3cb1caa45590e26c246ab4718d1cc36cbf7c23a81fb0ea78ac723962a9fa4b72",
+    "telemetry.jsonl": "c2b4d15fbc963328a676d66702888579c0c4061361c32c6c9a89e37c9bd5a94f",
+    "trials.csv": "bef15213c38f6d267ed1a20da8cfc60e4c00cd44c2af64badfb6a9e9962c0237"
+  },
+  "metric_definitions_version": "0.2.0",
+  "raw_telemetry_retained": true,
+  "redaction_status": "synthetic_pseudonymous_no_pii",
+  "row_counts": {
+    "blocks.csv": 15,
+    "calibrations.jsonl": 5,
+    "clinician_notes.jsonl": 3,
+    "ema.csv": 7,
+    "events.jsonl": 32,
+    "hypotheses.jsonl": 4,
+    "participants.json": 2,
+    "ratings.csv": 70,
+    "sessions.csv": 5,
+    "telemetry.jsonl": 4537,
+    "trials.csv": 51
+  },
+  "schema_version": "0.2.0",
+  "synthetic": true,
+  "task_version": "seated_reach_v0.2"
+}
