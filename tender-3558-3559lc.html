@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPR-XR — Технічний паспорт та тендерне досьє ТЧХУ №3558_3559LC</title>
+  <meta name="description" content="Детальні технічні характеристики програмного комплексу «IPR-XR: Лабораторія контрольованого сидячого досягання» (v0.2.0-beta), функціональна матриця та підготовка до закупівлі НК ТЧХУ №3558_3559LC." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="provenance-strip" role="region" aria-label="Статус документації">
+    <div class="container provenance-inner">
+      <span class="provenance-note">БЕТА-ВЕРСІЯ v0.2.0-beta · Технічний паспорт та досьє для конкурсу НК ТЧХУ №3558_3559LC</span>
+      <span class="provenance-meta">VR-кабінет м. Золочів (3× Meta Quest 3) · 0 INTERNET · Zero-PII · Hardware T01/T08: NOT RUN</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark">IPR-XR</span>
+        <span class="brand-version">v0.2.0-beta</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навігація тендерного досьє">
+        <a href="#passport">Паспорт і характеристики</a>
+        <a href="#matrix">Матриця завдань</a>
+        <a href="#groups">4 групи пацієнтів</a>
+        <a href="#course">Курс 10 днів</a>
+        <a href="#compliance">Відповідність ТЗ</a>
+        <a href="./index.html">Головна вітрина</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./index.html#live-lab" class="btn btn-primary">Живий 3D-симулятор</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Меню</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#passport" class="mobile-nav-link">Паспорт і характеристики</a>
+      <a href="#matrix" class="mobile-nav-link">Матриця завдань</a>
+      <a href="#groups" class="mobile-nav-link">4 групи пацієнтів</a>
+      <a href="#course" class="mobile-nav-link">Курс 10 днів</a>
+      <a href="#compliance" class="mobile-nav-link">Відповідність ТЗ</a>
+      <a href="./index.html" class="mobile-nav-link">Головна вітрина</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Passport Summary -->
+    <section class="section hero-section">
+      <div class="container">
+        <div class="section-header" style="max-width: 920px; margin-bottom: 24px;">
+          <p class="eyebrow">Запит цінових пропозицій НК ТЧХУ №3558_3559LC · VR-кабінет фізичної реабілітації, м. Золочів</p>
+          <h1>Програмний комплекс «IPR-XR: Лабораторія контрольованого сидячого досягання» (v0.2.0-beta)</h1>
+          <p class="lead">
+            Повністю україномовний (з миттєвим перемиканням UA/EN) дослідницько-реабілітаційний комплекс для Meta Quest 3 (OpenXR) та ПК (WebGL 2.0), створений для прозорого контролю безпечної сидячої рухової та зорово-моторної терапії без автопідвищення навантаження та без збору персональних даних (Zero-PII).
+          </p>
+          <div class="hero-cta-row">
+            <a href="./index.html#live-lab" class="btn btn-primary">Запустити інтерактивний 3D-симулятор</a>
+            <a href="https://github.com/romanhayoviy/ipr-xr-promo" target="_blank" rel="noopener" class="btn btn-secondary">Документація в GitHub</a>
+          </div>
+          <p class="hero-caveat">
+            Чесна декларація: білд v0.2.0-beta є прототипом із синтетичними даними, не є сертифікованим медичним виробом і не містить нереалізованих функцій. Апаратна перевірка (Gate 2) на 3 гарнітурах Meta Quest 3 Замовника проводиться під час налаштування кабінету до укладення договору.
+          </p>
+        </div>
+
+        <div class="metrics-strip" role="region" aria-label="Паспорт пропозиції №3558_3559LC">
+          <div class="metric-cell">
+            <div class="metric-val">10 днів · 80 год</div>
+            <div class="metric-lbl">Очний курс у м. Золочів для 12 фахівців ФТ/АФТ (65% практики на 3 Quest 3)</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">12 міс · 3 Quest 3</div>
+            <div class="metric-lbl">Корпоративна Enterprise-ліцензія ТЧХУ, налаштування, PDF/відеоінструкції, SLA 1/3 дні</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">0 INTERNET</div>
+            <div class="metric-lbl">Автономний OpenXR APK + локальна трансляція HDMI на телевізор через ноутбук</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">186 / 186 тестів</div>
+            <div class="metric-lbl">Чисте ядро Godot 4.6.3 + експорт 11 файлів із SHA-256 маніфестом</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Passport & Specs -->
+    <section id="passport" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Технічний паспорт ПЗ</p>
+          <h2>Розширені технічні та функціональні характеристики IPR-XR v0.2.0-beta</h2>
+          <p class="lead">
+            Офіційні параметри програмного забезпечення, які закріплюються у технічній документації та під час переддоговірного приймання VR-кабінету.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Категорія</th>
+                <th>Технічна характеристика IPR-XR Seated Reach Lab (v0.2.0-beta)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Офіційна назва та версія</td>
+                <td class="col-ipr">Програмний комплекс фізичної реабілітації у віртуальній реальності «IPR-XR: Лабораторія контрольованого сидячого досягання» (v0.2.0-beta, Schema v0.2.0, Task seated_reach_v0.2).</td>
+              </tr>
+              <tr>
+                <td>Архітектура та платформи</td>
+                <td>Godot Engine 4.6.3; автономний клієнт OpenXR для Meta Quest 3 (arm64-v8a, Snapdragon XR2 Gen 2, 72–90 Гц) + веб-симулятор WebGL 2.0 / WebAssembly (~36 МБ Wasm) з WebAudio ворклетами.</td>
+              </tr>
+              <tr>
+                <td>Кінематика і точність</td>
+                <td>Сидяча локальна система координат OpenXR LOCAL seated frame (<code>openxr_local_seated_m</code>) відносно грудини пацієнта; частота телеметрії 50 Гц; монотонні мікросекундні мітки <code>monotonic_us</code>; точність перевірки 1e-3 м; заборона інтерполяції при розривах &gt; 100 мс.</td>
+              </tr>
+              <tr>
+                <td>Підтримка слабкого хвату і руки</td>
+                <td>Вибір лівої або правої руки; безкнопковий оптичний трекінг кисті <code>hand_dwell</code> (Hand Tracking 2.x — спрацювання утриманням без стискання контролера) + стандартний режим <code>controller</code>.</td>
+              </tr>
+              <tr>
+                <td>Зона досяжності, темп, опора</td>
+                <td>Калібрування безпечної сидячої зони 0.50 / 0.68 / 0.78 м, кільця 30 / 50 / 70 см; ручний вибір радіуса цілі, часу утримання (dwell) та ліміту часу спроби (timeout). Виключно сидяче положення з реальною опорою (без перенесення ваги тіла).</td>
+              </tr>
+              <tr>
+                <td>Автомат безпеки та паузи</td>
+                <td>Негайна авто-<strong>ПАУЗА</strong> при втраті трекінгу &gt; 500 мс або знятті гарнітури; ручна пауза, ручне відновлення тільки оператором, екстрений <strong>STOP</strong>; програмна заборона автопідвищення складності; аудит пауз у <code>events.jsonl</code>.</td>
+              </tr>
+              <tr>
+                <td>Шкали, EMA, гіпотези, експорт</td>
+                <td>Шкали симптомів 0–10 до/після блоку з кнопкою пропуску [S] (<code>null + missing_reason</code>); поза-VR щоденник EMA (F13); append-only журнал гіпотез (F10); нотатки ФТ (F14); графіки PNG; експорт 11 файлів + <code>manifest.json</code> (SHA-256).</td>
+              </tr>
+              <tr>
+                <td>Мережа, трансляція та Zero-PII</td>
+                <td>0 дозволів INTERNET в автономному Quest 3 APK; нуль ПІБ/контактів (тільки UUID). Локальний Wi-Fi (5 ГГц) використовується виключно для трансляції зображення з однієї гарнітури на ноутбук і телевізор по HDMI.</td>
+              </tr>
+              <tr>
+                <td>Ліцензія ТЧХУ та SLA (12 міс.)</td>
+                <td>Корпоративна (Enterprise) ліцензія на 3 гарнітури Meta Quest 3 для роботи з пацієнтами; контроль облікових записів ТЧХУ; перенесення доступу при заміні гарнітури ≤ 2 роб. дні; зворотний зв’язок ≤ 1 роб. день, усунення критичних збоїв ≤ 3 роб. дні.</td>
+              </tr>
+              <tr>
+                <td>Авторство методики</td>
+                <td>Розробник Гайовий Роман Ярославович; наукова база за Авторським свідоцтвом України № 143527 від 24.02.2026 р. (бюлетень № 99 від 31.03.2026 р.) «Метод індивідуальної терапії з використанням технології віртуальної реальності».</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Functional Task Matrix -->
+    <section id="matrix" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Демонстрація функціоналу кабінету (Додаток №2)</p>
+          <h2>Матриця функціональних завдань: Мета → Модуль → Вправа → Адаптація → Результат</h2>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Мета реабілітації</th>
+                <th>Модуль IPR-XR</th>
+                <th>Доступна вправа</th>
+                <th>Адаптація</th>
+                <th>Відображення результату</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Досягнення об’єктів у доступній сидячій зоні</td>
+                <td>F01 · F02 · F03</td>
+                <td>Досягання 3D-цілей у фронтальному секторі однією рукою</td>
+                <td>Права/ліва рука, зона 0.50–0.78 м, <code>hand_dwell</code> при слабкому хваті</td>
+                <td>Успішність X/N, довжина та ефективність шляху, <code>trials.csv</code></td>
+              </tr>
+              <tr>
+                <td>Повторення доступних рухів</td>
+                <td>F03 · F04 (AB/BA)</td>
+                <td>Стандартизовані блоки повторень із фіксованим <code>geometry_hash</code></td>
+                <td>Ручний радіус цілі, <code>timeout</code>, заборона авто-ускладнення</td>
+                <td>Медіанна латентність <code>hit_latency_ms</code> по сесіях</td>
+              </tr>
+              <tr>
+                <td>Зорово-рухова координація</td>
+                <td>F04 (Умова B) · POV</td>
+                <td>Точне наведення й утримання в 3D-сфері з візуальним кільцем прогресу</td>
+                <td>Оцінка поля зору (POV), регулювання <code>dwell</code> (250–600 мс)</td>
+                <td>Порівняння Умов A vs B, парні векторні графіки та PNG</td>
+              </tr>
+              <tr>
+                <td>Рухові вправи з контролем уваги</td>
+                <td>F04 · F06 · F07 · F14</td>
+                <td>Короткі фокусовані блоки з порівнянням зворотного зв’язку без зайвого шуму</td>
+                <td>Паузи між блоками, шкали 0–10 до/після, авто-ПАУЗА &gt;500 мс</td>
+                <td>Аудит пауз у <code>events.jsonl</code>, нотатки Факт / Інтерпретація / Рішення</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Patient Profiles -->
+    <section id="groups" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Клініко-методичні протоколи</p>
+          <h2>Практична адаптація під 4 основні групи пацієнтів</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">Профіль 1 · Інсульт</span>
+            <h3>Односторонні обмеження та слабкий хват</h3>
+            <ul class="clean-list">
+              <li>Вибір ураженої або неураженої сторони в консолі без вимог до недоступних рухів.</li>
+              <li>Безкнопковий режим <code>hand_dwell</code> для пацієнтів зі слабким хватом однією рукою.</li>
+              <li>Адаптована зона 0.50–0.78 м, прості візуальні інструкції та зворотний зв’язок <code>ProgressRing</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Профіль 2 · Черепно-мозкова травма (ЧМТ)</span>
+            <h3>Індивідуальний темп та контроль переносимості</h3>
+            <ul class="clean-list">
+              <li>Короткі блоки по 3–5 спроб із запланованими паузами й ручним <code>timeout</code>.</li>
+              <li>Аскетична 3D-студія без надмірних звукових чи візуальних подразників.</li>
+              <li>Обов’язкові шкали 0–10 (втома, біль, готовність) перед переходом до навантаження.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Профіль 3 · Кульшовий суглоб (після операції)</span>
+            <h3>Сидяча безпека та реальна опора</h3>
+            <ul class="clean-list">
+              <li>Врахування типу/дати операції та ортопедичних обмежень лікувальної команди.</li>
+              <li>Безпечне пересаджування та фіксована посадка без ризикових поворотів чи стояння.</li>
+              <li>Автоматичне перенесення ваги тіла у VR-сценаріях повністю виключене.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Профіль 4 · Ампутації</span>
+            <h3>Доступне керування та доказова чесність</h3>
+            <ul class="clean-list">
+              <li>Робота з протезом або без нього з урахуванням строків після ампутації.</li>
+              <li>Страхування терапевтом, фізична опора та робота однією рукою чи <code>hand_dwell</code>.</li>
+              <li>Дзеркальні/фантомні сценарії не застосовуються в <code>v0.2.0-beta</code>; жодних універсальних тверджень про лікувальний ефект.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-Day Course Structure -->
+    <section id="course" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Додаток №1 · Навчання в м. Золочів</p>
+          <h2>Практичний курс «VR у фізичній реабілітації» — 10 днів / 80 акад. год</h2>
+          <p class="lead">
+            Очне навчання для 1 групи до 12 осіб (фахівці лікарні м. Золочів та 2 працівники НК ТЧХУ). 52 з 80 акад. годин (65% ≥ 60%) присвячені практиці на 3 гарнітурах Meta Quest 3. Психотерапевтичний модуль не входить.
+          </p>
+        </div>
+
+        <div class="honest-grid">
+          <div class="card">
+            <span class="card-tag status-ok">Тиждень 1 (Дні 1–5 · 40 акад. год)</span>
+            <h3>Технічні навички, безпека та практика в парах</h3>
+            <ul class="clean-list">
+              <li>Техніка безпеки, гігієна Meta Quest 3, заряджання, локальна мережа та трансляція з ноутбука по HDMI на ТБ.</li>
+              <li>Калібрування зони досяжності, <code>hand_dwell</code>, пауза/відновлення/STOP, контроль 0–10.</li>
+              <li>Відпрацювання в парах протоколів для інсульту, ЧМТ, кульшового суглоба та ампутацій.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-tag status-ok">Тиждень 2 (Дні 6–10 · 40 акад. год)</span>
+            <h3>Робота з бенефіціарами під супервізією та сертифікація</h3>
+            <ul class="clean-list">
+              <li>Дні 6–9: щоденна практика з пацієнтами 4 груп під наглядом клінічного тренера і щоденний розбір результатів.</li>
+              <li>День 10: індивідуальна перевірка компетентності, заповнення картки критеріїв і фактичних записів.</li>
+              <li>Оформлення модулів сертифікації АФТ у межах повноважень, видача сертифікатів усім 12 учасникам.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Compliance Table & Submission Docs -->
+    <section id="compliance" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Додаток №2 та п. 45 Запиту</p>
+          <h2>Прозора карта відповідності «як є» та комплект тендерної документації</h2>
+          <p class="lead">
+            Жодна функція, якої фактично немає у поточному білді v0.2.0-beta, не декларується як реалізована.
+          </p>
+        </div>
+
+        <div class="table-scroll" style="margin-bottom: 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Вимога Додатку №2</th>
+                <th>Фактичний статус IPR-XR v0.2.0-beta</th>
+                <th>Коментар / Компенсаторне рішення</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Україномовний інтерфейс, вибір мови, права/ліва рука, слабкий хват, зона, темп, паузи, шкали, результати, 0 INTERNET, Enterprise 12 міс.</td>
+                <td><span class="status-chip status-ok">Повністю реалізовано</span></td>
+                <td>Перевіряється в реальному часі на веб-стенді та на гарнітурах Meta Quest 3 у м. Золочів.</td>
+              </tr>
+              <tr>
+                <td>Стеження поглядом (eye tracking)</td>
+                <td><span class="status-chip status-warn">Відхилення (апаратно відсутнє)</span></td>
+                <td>Базова гарнітура Meta Quest 3 не має датчиків руху очей; поворот голови не видається за погляд. Використовується зорово-моторне фокусування на 3D-цілях.</td>
+              </tr>
+              <tr>
+                <td>Ігри: послідовність об’єктів, просторова пам’ять, пошук 3D-звуку, перетягування, вбудована VR-релаксація</td>
+                <td><span class="status-chip status-warn">Відсутні у ядрі v0.2.0-beta</span></td>
+                <td>Ядро сфокусоване на стандартизованому сидячому досяганні (reach &amp; dwell). За погодженням із ТЧХУ погоджені релаксаційні та когнітивні WebXR-модулі підключаються через Meta Quest Browser.</td>
+              </tr>
+              <tr>
+                <td>Запуск через WebXR</td>
+                <td><span class="status-chip status-warn">OpenXR APK + WebGL 2.0</span></td>
+                <td>Автономний OpenXR APK для Quest 3 гарантує стабільність без Wi-Fi; веб-версія реалізована на WebGL 2.0 / Wasm.</td>
+              </tr>
+              <tr>
+                <td>Апаратне приймання на 3 Quest 3 Замовника (T01, T05, T08, T09)</td>
+                <td><span class="status-chip status-stop">NOT RUN до виїзду</span></td>
+                <td>Виконується під час обов’язкового переддоговірного налаштування кабінету в м. Золочів (≤ 10 роб. днів).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Пакет документів у репозиторії (main → tender/3558_3559LC)</span>
+          <h3>Склад підготовленої тендерної документації для конкурсу №3558_3559LC</h3>
+          <ul class="clean-list">
+            <li><strong>Технічний паспорт та розширений опис ПЗ IPR-XR</strong> (DOCX + PDF) і <strong>Україномовна інструкція користувача ФТ/АФТ</strong> (PDF).</li>
+            <li><strong>Цінова пропозиція (Додаток №3, XLSX)</strong> із живими формулами на <strong>699 999,00 грн</strong> (390 000 грн курс 12 осіб + 309 999 грн ПЗ 3 гарнітури на 12 міс.) та <strong>Погоджені ТЗ Додатків №1 і №2</strong> (DOCX).</li>
+            <li><strong>Навчальна програма та погодинний розклад (10 днів / 80 год)</strong> + <strong>Опис практичних занять 4 груп, Матриця ПЗ і 3 робочі бланки</strong>.</li>
+            <li><strong>Резюме розробника</strong> (Гайовий Р.Я., Авторське свідоцтво № 143527 від 24.02.2026) + шаблон для клінічного співтренера ФТ (понад 2 роки VR-досвіду дають +20% конкурсного балу).</li>
+            <li><strong>Довідка про авторство й права на ПЗ</strong> + <strong>Єдиний Лист-гарантія та Лист-роз’яснення</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-title">IPR-XR — Seated Reach Lab (v0.2.0-beta) · Досьє ТЧХУ №3558_3559LC</div>
+        <div>
+          Розробник: Гайовий Роман Ярославович · Лише описи та методичні матеріали без змін у бінарному коді програми.
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#top">До початку</a>
+        <a href="./index.html">Головна сторінка</a>
+        <a href="./index.html#live-lab">Живий 3D-симулятор</a>
+        <a href="https://github.com/romanhayoviy/ipr-xr-promo" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("mobile-menu-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+      if (!btn || !drawer) return;
+      btn.addEventListener("click", function () {
+        const open = drawer.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          drawer.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
