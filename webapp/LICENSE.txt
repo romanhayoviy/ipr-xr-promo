@@ -1,0 +1,34 @@
+MIT License & Full Rights Transfer Readiness Notice / Ліцензія MIT та готовність до повної передачі прав
+
+Copyright (c) 2026 Roman Yaroslavovych Haiovyi (Гайовий Роман Ярославович)
+Software: IPR-XR — Лабораторія контрольованого сидячого досягання (Web / WebXR v0.2.0)
+
+[UA — Умови для колеги / Набувача прав]
+Первісний автор програмного забезпечення Гайовий Роман Ярославович надає безвідкличний, безстроковий, безкоштовний дозвіл на будь-яке використання, копіювання, модифікацію, переробку, зміну назви/бренду, комерційне використання, подання у тендерах (у т.ч. НК ТЧХУ №3558_3559LC), субліцензування та подальшу передачу прав на це програмне забезпечення (HTML5/CSS/JS/3D Canvas/WebXR, документацію та тести).
+
+Для оформлення 100% відчуження виключних майнових авторських прав на користь конкретної фізичної чи юридичної особи (ФОП / ТОВ колеги) підпишіть шаблон Договору та Акту приймання-передачі з файлу:
+01_Договір_Акт_передачі_майнових_прав_на_ПЗ_IPR_XR_колезі.docx
+
+Застереження щодо науково-методичного твору (Свідоцтво № 143527 від 24.02.2026):
+Свідоцтво про реєстрацію авторського права на науковий твір «Метод індивідуальної терапії з використанням технології віртуальної реальності» № 143527 зареєстроване на чотирьох співавторів (Фітькало О.С., Рахман Л.В., Гайовий Р.Я., Шпильчак Р.О.). Ця ліцензія передає права на програмний код та авторські матеріали IPR-XR Гайового Р.Я.; посилання або окреме відчуження співавторської методики регулюється за згодою співавторів або окремою згодою в Договорі.
+
+--------------------------------------------------------------------------------
+
+[EN — MIT License]
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
