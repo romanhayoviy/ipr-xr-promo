@@ -2,6 +2,8 @@
 
 Чиста браузерна **Web / WebXR** реалізація без Godot (`HTML5 + Vanilla CSS + Vanilla JS + 3D Canvas + WebXR Device API`).
 
+**Автор, розробник та володілець 100% виключних прав:** **Максим Сопілка** (`Maksym Sopilka, MD, Psychiatrist`), лікар-психіатр (див. [`LICENSE.txt`](LICENSE.txt)).
+
 ## Швидкий запуск
 1. **Локально без сервера:** відкрийте `IPR_XR_Seated_Reach_Lab_Web_v0.2.0.html` подвійним кліком у Chrome, Edge, Firefox чи Safari.
 2. **На локальному сервері або GitHub Pages:**
